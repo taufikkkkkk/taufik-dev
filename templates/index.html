@@ -395,72 +395,35 @@
         </div>
     </section>
 
-    <!-- Certificates Section -->
+   <!-- Certificates Section -->
     <section id="certificates" class="py-32 relative z-10">
-        <div class="max-w-6xl mx-auto px-6">
+        <div class="max-w-4xl mx-auto px-6">
             <h2 data-aos="fade-down" class="text-3xl md:text-5xl font-extrabold text-white mb-20 text-center tracking-tight">
                 Honors & <span class="text-neon">Certificates</span>
             </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                <!-- Sertifikat 1 (Ganti cert1.jpg, judul, dan penyelenggara sesuai file di static/certificates/) -->
+            <div class="max-w-xl mx-auto">
+                <!-- Sertifikat: NASA Space Apps Challenge 2026 -->
                 <div data-aos="fade-up" data-aos-delay="100">
                     <div onclick="openCertModal(this)"
-                         data-img="{{ url_for('static', filename='certificates/cert1.jpg') }}"
-                         data-title="Nama Sertifikat 1"
-                         data-issuer="Penyelenggara • 2026"
-                         class="glass-panel spotlight-card p-6 rounded-[2rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.15)] transition-all duration-500 h-full flex flex-col group cursor-pointer"
+                         data-img="{{ url_for('static', filename='certificates/nasa-space-apps-2026.jpg') }}"
+                         data-title="Galactic Problem Solver — 2026 NASA Space Apps Challenge"
+                         data-issuer="NASA Space Apps Challenge • November 14–15, 2026"
+                         class="glass-panel spotlight-card p-8 rounded-[2.5rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.15)] transition-all duration-500 flex flex-col group cursor-pointer"
                          data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.03">
                         <div class="content-z flex flex-col h-full">
-                            <div class="w-full h-44 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
-                                <img src="{{ url_for('static', filename='certificates/cert1.jpg') }}" alt="Sertifikat 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="w-full h-60 sm:h-72 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
+                                <img src="{{ url_for('static', filename='certificates/nasa-space-apps-2026.jpg') }}" alt="NASA Space Apps Challenge 2026 Certificate" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             </div>
-                            <span class="text-[10px] uppercase tracking-widest text-neon font-mono mb-2">Penyelenggara • 2026</span>
-                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition">Nama Sertifikat 1</h3>
-                            <p class="text-gray-400 text-xs font-light leading-relaxed mt-auto">Klik untuk melihat sertifikat ukuran penuh →</p>
+                            <span class="text-[10px] uppercase tracking-widest text-neon font-mono mb-2">NASA Space Apps Challenge • Nov 14–15, 2026</span>
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-neon transition">Galactic Problem Solver</h3>
+                            <p class="text-gray-400 text-sm font-light leading-relaxed mb-6">
+                                Dianugerahkan atas partisipasi dan kontribusi luar biasa dalam menyelesaikan tantangan di Bumi dan luar angkasa pada ajang 2026 NASA Space Apps Challenge.
+                            </p>
+                            <p class="text-neon/80 text-xs font-mono tracking-wider mt-auto">Klik untuk melihat ukuran penuh →</p>
                         </div>
                     </div>
                 </div>
-
-                <!-- Sertifikat 2 (Ganti cert2.jpg, judul, dan penyelenggara sesuai file di static/certificates/) -->
-                <div data-aos="fade-up" data-aos-delay="200">
-                    <div onclick="openCertModal(this)"
-                         data-img="{{ url_for('static', filename='certificates/cert2.jpg') }}"
-                         data-title="Nama Sertifikat 2"
-                         data-issuer="Penyelenggara • 2026"
-                         class="glass-panel spotlight-card p-6 rounded-[2rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.15)] transition-all duration-500 h-full flex flex-col group cursor-pointer"
-                         data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.03">
-                        <div class="content-z flex flex-col h-full">
-                            <div class="w-full h-44 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
-                                <img src="{{ url_for('static', filename='certificates/cert2.jpg') }}" alt="Sertifikat 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            </div>
-                            <span class="text-[10px] uppercase tracking-widest text-neon font-mono mb-2">Penyelenggara • 2026</span>
-                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition">Nama Sertifikat 2</h3>
-                            <p class="text-gray-400 text-xs font-light leading-relaxed mt-auto">Klik untuk melihat sertifikat ukuran penuh →</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sertifikat 3 (Copy-paste blok ini kalau mau tambah lagi) -->
-                <div data-aos="fade-up" data-aos-delay="300">
-                    <div onclick="openCertModal(this)"
-                         data-img="{{ url_for('static', filename='certificates/cert3.jpg') }}"
-                         data-title="Nama Sertifikat 3"
-                         data-issuer="Penyelenggara • 2026"
-                         class="glass-panel spotlight-card p-6 rounded-[2rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.15)] transition-all duration-500 h-full flex flex-col group cursor-pointer"
-                         data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.03">
-                        <div class="content-z flex flex-col h-full">
-                            <div class="w-full h-44 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
-                                <img src="{{ url_for('static', filename='certificates/cert3.jpg') }}" alt="Sertifikat 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            </div>
-                            <span class="text-[10px] uppercase tracking-widest text-neon font-mono mb-2">Penyelenggara • 2026</span>
-                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition">Nama Sertifikat 3</h3>
-                            <p class="text-gray-400 text-xs font-light leading-relaxed mt-auto">Klik untuk melihat sertifikat ukuran penuh →</p>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
