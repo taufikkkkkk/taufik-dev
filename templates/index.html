@@ -427,7 +427,6 @@
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <script>
@@ -517,22 +516,119 @@
         }
         typingEffect();
 
-        // 3D Background Vanta.js
-        VANTA.NET({
-            el: "#vanta-bg",
-            mouseControls: true,
-            touchControls: true,
-            gyroControls: false,
-            minHeight: 200.00,
-            minWidth: 200.00,
-            scale: 1.00,
-            scaleMobile: 1.00,
-            color: 0x14b8a6,
-            backgroundColor: 0x050b14,
-            points: 7.00,
-            maxDistance: 26.00,
-            spacing: 22.00
-        });
-    </script>
-</body>
-</html>
+      // 3D Interactive Cyber-Galaxy & Neural Core (Three.js)
+        (function init3DBackground() {
+            const container = document.getElementById('vanta-bg');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 32;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // 1. Partikel Galaxy 3D (Teal, Cyan, & Ungu Neon)
+            const particleCount = 1600;
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+
+            const colorPalette = [
+                new THREE.Color('#2dd4bf'), // Neon Teal
+                new THREE.Color('#38bdf8'), // Sky Cyan
+                new THREE.Color('#818cf8')  // Soft Indigo
+            ];
+
+            for (let i = 0; i < particleCount; i++) {
+                const i3 = i * 3;
+                const radius = Math.random() * 45 + 5;
+                const spinAngle = radius * 0.25;
+                const branchAngle = ((i % 3) / 3) * Math.PI * 2;
+
+                const randomX = (Math.random() - 0.5) * 8;
+                const randomY = (Math.random() - 0.5) * 18;
+                const randomZ = (Math.random() - 0.5) * 8;
+
+                positions[i3] = Math.cos(branchAngle + spinAngle) * radius + randomX;
+                positions[i3 + 1] = randomY;
+                positions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randomZ;
+
+                const mixedColor = colorPalette[i % colorPalette.length];
+                colors[i3] = mixedColor.r;
+                colors[i3 + 1] = mixedColor.g;
+                colors[i3 + 2] = mixedColor.b;
+            }
+
+            const particleGeo = new THREE.BufferGeometry();
+            particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const particleMat = new THREE.PointsMaterial({
+                size: 0.22,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.85,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+
+            const galaxyPoints = new THREE.Points(particleGeo, particleMat);
+            scene.add(galaxyPoints);
+
+            // 2. Floating Wireframe Neural Core di Latar Belakang
+            const coreGeo = new THREE.IcosahedronGeometry(12, 2);
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0x2dd4bf,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.08
+            });
+            const neuralCore = new THREE.Mesh(coreGeo, coreMat);
+            scene.add(neuralCore);
+
+            // Interaksi Mouse & Scroll Parallax
+            let mouseX = 0, mouseY = 0;
+            let targetX = 0, targetY = 0;
+            let scrollY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            window.addEventListener('scroll', () => {
+                scrollY = window.scrollY;
+            });
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Loop Animasi
+            const clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsed = clock.getElapsedTime();
+
+                targetX += (mouseX * 4 - targetX) * 0.04;
+                targetY += (mouseY * 4 - targetY) * 0.04;
+
+                galaxyPoints.rotation.y = elapsed * 0.04 + targetX * 0.05;
+                galaxyPoints.rotation.x = targetY * 0.04 + (scrollY * 0.0003);
+
+                neuralCore.rotation.y = -elapsed * 0.08;
+                neuralCore.rotation.x = elapsed * 0.05;
+                neuralCore.position.y = Math.sin(elapsed * 0.6) * 1.2 - (scrollY * 0.004);
+
+                camera.position.x = targetX * 0.5;
+                camera.position.y = -targetY * 0.5;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+        })();
