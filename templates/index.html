@@ -34,6 +34,15 @@
         ::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, 0.3); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(45, 212, 191, 0.8); }
 
+        /* Failsafe CSS: Preloader otomatis hilang meski JS/CDN lambat */
+        @keyframes preloaderFailsafe {
+            0%, 80% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; pointer-events: none; }
+        }
+        #preloader {
+            animation: preloaderFailsafe 1.2s ease forwards;
+        }
+
         /* Cinematic Film Grain Overlay */
         .noise-bg {
             position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -117,17 +126,17 @@
 <body class="text-gray-300 font-sans antialiased selection:bg-neon selection:text-dark bg-dark overflow-x-hidden">
 
     <!-- Preloader -->
-    <div id="preloader" class="fixed inset-0 z-[10000] bg-dark flex flex-col items-center justify-center transition-opacity duration-1000">
+    <div id="preloader" class="fixed inset-0 z-[10000] bg-dark flex flex-col items-center justify-center transition-opacity duration-300">
         <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-widest animate-pulse">Taufik<span class="text-neon">Dev</span></h1>
         <div class="mt-4 w-32 h-[1px] bg-white/10 overflow-hidden relative">
-            <div class="absolute top-0 left-0 h-full bg-neon w-full animate-[slide_1.5s_ease-in-out_infinite]"></div>
+            <div class="absolute top-0 left-0 h-full bg-neon w-full animate-[slide_1s_ease-in-out_infinite]"></div>
         </div>
     </div>
 
     <!-- Scroll Progress Bar -->
     <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-neon z-[9999] w-0 shadow-[0_0_15px_rgba(45,212,191,0.8)] transition-all duration-150"></div>
 
-    <!-- Background Elements (Vanta, Blobs, Noise) -->
+    <!-- Background Elements (Three.js, Blobs, Noise) -->
     <div id="vanta-bg" class="fixed inset-0 z-[-4]"></div>
     
     <!-- Ambient Hologram Blobs -->
@@ -213,7 +222,6 @@
             <h2 data-aos="fade-down" data-aos-duration="1000" class="text-3xl md:text-5xl font-extrabold text-white mb-16 tracking-tight">Tech <span class="text-neon">Arsenal</span></h2>
             
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="skills-grid">
-                <!-- Skill Cards with Spotlight Effect -->
                 <div data-aos="zoom-in" data-aos-delay="100">
                     <div class="glass-panel spotlight-card py-8 px-4 rounded-3xl flex flex-col items-center justify-center gap-5 border-white/5 hover:border-blue-400/30 transition-all duration-500 group" data-tilt data-tilt-scale="1.05">
                         <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition content-z"><div class="w-3 h-3 rounded-full bg-blue-400 shadow-[0_0_15px_rgba(96,165,250,1)]"></div></div>
@@ -430,32 +438,28 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <script>
-       // Preloader Logic (Cepat & Anti-Nyangkut)
+        // Preloader Logic (Cepat & Anti-Nyangkut)
         function hidePreloader() {
             const preloader = document.getElementById('preloader');
             if (!preloader || preloader.dataset.hidden) return;
             preloader.dataset.hidden = 'true';
             preloader.style.opacity = '0';
-            setTimeout(() => { preloader.style.display = 'none'; }, 400);
+            setTimeout(() => { preloader.style.display = 'none'; }, 300);
         }
+        setTimeout(hidePreloader, 300);
 
-        // Langsung hilang begitu struktur HTML siap (tanpa nunggu semua CDN)
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(hidePreloader, 250);
-        });
-
-        // Failsafe: maksimal 1.2 detik wajib hilang meski koneksi lemot
-        setTimeout(hidePreloader, 1200);
-
-        // Init Scroll Animations
-        AOS.init({ once: true, offset: 50 });
+        // Init Scroll Animations (Aman jika CDN lambat)
+        if (typeof AOS !== 'undefined') {
+            AOS.init({ once: true, offset: 50 });
+        }
 
         // Scroll Progress Bar Logic
         window.addEventListener('scroll', () => {
             let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
             let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrolled = (winScroll / height) * 100;
-            document.getElementById("scroll-progress").style.width = scrolled + "%";
+            let scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            const bar = document.getElementById("scroll-progress");
+            if (bar) bar.style.width = scrolled + "%";
         });
 
         // Live Local Time (Waktu Indonesia)
@@ -490,7 +494,7 @@
                 const y = e.clientY - position.top - position.height / 2;
                 magnet.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
             });
-            magnet.addEventListener('mouseleave', function(e) {
+            magnet.addEventListener('mouseleave', function() {
                 magnet.style.transform = 'translate(0px, 0px)';
             });
         });
@@ -524,7 +528,7 @@
         }
         typingEffect();
 
-      // 3D Interactive Cyber-Galaxy & Neural Core (Three.js)
+        // 3D Interactive Cyber-Galaxy & Neural Core (Three.js)
         (function init3DBackground() {
             const container = document.getElementById('vanta-bg');
             if (!container || typeof THREE === 'undefined') return;
@@ -640,3 +644,6 @@
             }
             animate();
         })();
+    </script>
+</body>
+</html>
