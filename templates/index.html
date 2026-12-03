@@ -395,7 +395,7 @@
         </div>
     </section>
 
-  <!-- Certificates Section -->
+    <!-- Certificates Section -->
     <section id="certificates" class="py-32 relative z-10">
         <div class="max-w-4xl mx-auto px-6">
             <h2 data-aos="fade-down" class="text-3xl md:text-5xl font-extrabold text-white mb-20 text-center tracking-tight">
@@ -404,7 +404,10 @@
 
             <div class="max-w-xl mx-auto">
                 <div data-aos="fade-up" data-aos-delay="100">
-                    <div onclick="openCertModal('{{ url_for('static', filename='certificates/nasa-space-apps-2026.jpg') }}', 'Galactic Problem Solver — 2026 NASA Space Apps Challenge', 'NASA Space Apps Challenge • November 14–15, 2026')"
+                    <div id="cert-card-trigger"
+                         data-img="{{ url_for('static', filename='certificates/nasa-space-apps-2026.jpg') }}"
+                         data-title="Galactic Problem Solver — 2026 NASA Space Apps Challenge"
+                         data-issuer="NASA Space Apps Challenge • November 14–15, 2026"
                          class="glass-panel spotlight-card p-8 rounded-[2.5rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.2)] hover:scale-[1.02] transition-all duration-500 flex flex-col group cursor-pointer">
                         <div class="relative z-10 flex flex-col h-full">
                             <div class="w-full h-60 sm:h-72 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
@@ -424,9 +427,9 @@
     </section>
 
     <!-- Modal Preview Sertifikat -->
-    <div id="cert-modal" onclick="closeCertModal()" class="fixed inset-0 z-[10001] bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full glass-panel p-6 rounded-3xl border border-neon/30">
-            <button type="button" onclick="closeCertModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-neon hover:text-dark text-white flex items-center justify-center transition font-bold cursor-pointer">✕</button>
+    <div id="cert-modal" style="display: none;" class="fixed inset-0 z-[10001] bg-black/90 backdrop-blur-md items-center justify-center p-4">
+        <div id="cert-modal-box" class="relative max-w-5xl w-full glass-panel p-6 rounded-3xl border border-neon/30">
+            <button id="cert-modal-close" type="button" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-neon hover:text-dark text-white flex items-center justify-center transition font-bold cursor-pointer">✕</button>
             <img id="cert-modal-img" src="" alt="Certificate Preview" class="w-full max-h-[80vh] object-contain rounded-2xl mb-4 bg-black/40">
             <div class="text-center">
                 <h3 id="cert-modal-title" class="text-xl font-bold text-white"></h3>
@@ -569,25 +572,31 @@
         }
         typingEffect();
 
-       // Modal Preview Sertifikat
-        function openCertModal(imgSrc, title, issuer) {
-            const modal = document.getElementById('cert-modal');
-            if (!modal) return;
-            document.getElementById('cert-modal-img').src = imgSrc;
-            document.getElementById('cert-modal-title').innerText = title;
-            document.getElementById('cert-modal-issuer').innerText = issuer;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
+        // Modal Preview Sertifikat (Pasti Bisa Diklik)
+        const certTrigger = document.getElementById('cert-card-trigger');
+        const certModal = document.getElementById('cert-modal');
+        const certModalBox = document.getElementById('cert-modal-box');
+        const certModalClose = document.getElementById('cert-modal-close');
+
         function closeCertModal() {
-            const modal = document.getElementById('cert-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (certModal) certModal.style.display = 'none';
         }
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeCertModal();
-        });
+
+        if (certTrigger && certModal) {
+            certTrigger.addEventListener('click', () => {
+                document.getElementById('cert-modal-img').src = certTrigger.dataset.img;
+                document.getElementById('cert-modal-title').innerText = certTrigger.dataset.title;
+                document.getElementById('cert-modal-issuer').innerText = certTrigger.dataset.issuer;
+                certModal.style.display = 'flex';
+            });
+
+            certModal.addEventListener('click', closeCertModal);
+            if (certModalBox) certModalBox.addEventListener('click', (e) => e.stopPropagation());
+            if (certModalClose) certModalClose.addEventListener('click', closeCertModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeCertModal();
+            });
+        }
 
         // 3D Interactive Cyber-Galaxy & Neural Core (Three.js)
         (function init3DBackground() {
