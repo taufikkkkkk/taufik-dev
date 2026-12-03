@@ -154,6 +154,7 @@
                 <a href="#about" class="magnet hover:text-neon transition p-2 block">About</a>
                 <a href="#skills" class="magnet hover:text-neon transition p-2 block">Skills</a>
                 <a href="#projects" class="magnet hover:text-neon transition p-2 block">Playground</a>
+                <a href="#certificates" class="magnet hover:text-neon transition p-2 block">Certificates</a>
                 <a href="#contact" class="magnet hover:text-neon transition p-2 block">Contact</a>
             </div>
         </div>
@@ -394,6 +395,88 @@
         </div>
     </section>
 
+    <!-- Certificates Section -->
+    <section id="certificates" class="py-32 relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 data-aos="fade-down" class="text-3xl md:text-5xl font-extrabold text-white mb-20 text-center tracking-tight">
+                Honors & <span class="text-neon">Certificates</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Sertifikat 1 (Ganti cert1.jpg, judul, dan penyelenggara sesuai file di static/certificates/) -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div onclick="openCertModal(this)"
+                         data-img="{{ url_for('static', filename='certificates/cert1.jpg') }}"
+                         data-title="Nama Sertifikat 1"
+                         data-issuer="Penyelenggara • 2026"
+                         class="glass-panel spotlight-card p-6 rounded-[2rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.15)] transition-all duration-500 h-full flex flex-col group cursor-pointer"
+                         data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.03">
+                        <div class="content-z flex flex-col h-full">
+                            <div class="w-full h-44 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
+                                <img src="{{ url_for('static', filename='certificates/cert1.jpg') }}" alt="Sertifikat 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-neon font-mono mb-2">Penyelenggara • 2026</span>
+                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition">Nama Sertifikat 1</h3>
+                            <p class="text-gray-400 text-xs font-light leading-relaxed mt-auto">Klik untuk melihat sertifikat ukuran penuh →</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 2 (Ganti cert2.jpg, judul, dan penyelenggara sesuai file di static/certificates/) -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div onclick="openCertModal(this)"
+                         data-img="{{ url_for('static', filename='certificates/cert2.jpg') }}"
+                         data-title="Nama Sertifikat 2"
+                         data-issuer="Penyelenggara • 2026"
+                         class="glass-panel spotlight-card p-6 rounded-[2rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.15)] transition-all duration-500 h-full flex flex-col group cursor-pointer"
+                         data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.03">
+                        <div class="content-z flex flex-col h-full">
+                            <div class="w-full h-44 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
+                                <img src="{{ url_for('static', filename='certificates/cert2.jpg') }}" alt="Sertifikat 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-neon font-mono mb-2">Penyelenggara • 2026</span>
+                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition">Nama Sertifikat 2</h3>
+                            <p class="text-gray-400 text-xs font-light leading-relaxed mt-auto">Klik untuk melihat sertifikat ukuran penuh →</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sertifikat 3 (Copy-paste blok ini kalau mau tambah lagi) -->
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div onclick="openCertModal(this)"
+                         data-img="{{ url_for('static', filename='certificates/cert3.jpg') }}"
+                         data-title="Nama Sertifikat 3"
+                         data-issuer="Penyelenggara • 2026"
+                         class="glass-panel spotlight-card p-6 rounded-[2rem] shadow-2xl hover:shadow-[0_0_40px_rgba(45,212,191,0.15)] transition-all duration-500 h-full flex flex-col group cursor-pointer"
+                         data-tilt data-tilt-glare data-tilt-max-glare="0.1" data-tilt-scale="1.03">
+                        <div class="content-z flex flex-col h-full">
+                            <div class="w-full h-44 rounded-2xl overflow-hidden mb-6 border border-white/10 bg-dark/60">
+                                <img src="{{ url_for('static', filename='certificates/cert3.jpg') }}" alt="Sertifikat 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-neon font-mono mb-2">Penyelenggara • 2026</span>
+                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-neon transition">Nama Sertifikat 3</h3>
+                            <p class="text-gray-400 text-xs font-light leading-relaxed mt-auto">Klik untuk melihat sertifikat ukuran penuh →</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Preview Sertifikat -->
+    <div id="cert-modal" onclick="closeCertModal()" class="fixed inset-0 z-[10001] bg-dark/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full glass-panel p-6 rounded-3xl border border-neon/30">
+            <button onclick="closeCertModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-neon hover:text-dark text-white flex items-center justify-center transition font-bold cursor-pointer">✕</button>
+            <img id="cert-modal-img" src="" alt="Certificate Preview" class="w-full max-h-[75vh] object-contain rounded-2xl mb-4 bg-black/40">
+            <div class="text-center">
+                <h3 id="cert-modal-title" class="text-xl font-bold text-white"></h3>
+                <p id="cert-modal-issuer" class="text-xs font-mono text-neon uppercase tracking-widest mt-1"></p>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer / Contact -->
     <section id="contact" class="py-32 text-center relative z-10 border-t border-white/5 mt-10">
         <div data-aos="zoom-in" data-aos-duration="1000">
@@ -527,6 +610,24 @@
             loopDeleting();
         }
         typingEffect();
+
+        // Modal Preview Sertifikat
+        function openCertModal(el) {
+            const modal = document.getElementById('cert-modal');
+            document.getElementById('cert-modal-img').src = el.dataset.img;
+            document.getElementById('cert-modal-title').innerText = el.dataset.title;
+            document.getElementById('cert-modal-issuer').innerText = el.dataset.issuer;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeCertModal() {
+            const modal = document.getElementById('cert-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCertModal();
+        });
 
         // 3D Interactive Cyber-Galaxy & Neural Core (Three.js)
         (function init3DBackground() {
