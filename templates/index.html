@@ -34,6 +34,12 @@
         ::-webkit-scrollbar-thumb { background: rgba(45, 212, 191, 0.3); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(45, 212, 191, 0.8); }
 
+        /* Anti-Drag Gambar */
+        img {
+            -webkit-user-drag: none;
+            user-select: none;
+        }
+
         /* Failsafe CSS: Preloader otomatis hilang meski JS/CDN lambat */
         @keyframes preloaderFailsafe {
             0%, 80% { opacity: 1; visibility: visible; }
@@ -123,7 +129,7 @@
         }
     </style>
 </head>
-<body class="text-gray-300 font-sans antialiased selection:bg-neon selection:text-dark bg-dark overflow-x-hidden">
+<body class="select-none text-gray-300 font-sans antialiased selection:bg-neon selection:text-dark bg-dark overflow-x-hidden">
 
     <!-- Preloader -->
     <div id="preloader" class="fixed inset-0 z-[10000] bg-dark flex flex-col items-center justify-center transition-opacity duration-300">
@@ -137,7 +143,7 @@
     <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-neon z-[9999] w-0 shadow-[0_0_15px_rgba(45,212,191,0.8)] transition-all duration-150"></div>
 
     <!-- Background Elements (Three.js, Blobs, Noise) -->
-    <div id="vanta-bg" class="fixed inset-0 z-[-4]"></div>
+    <div id="vanta-bg" class="fixed inset-0 z-[-4] pointer-events-none"></div>
     
     <!-- Ambient Hologram Blobs -->
     <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-neon rounded-full mix-blend-screen filter blur-[100px] opacity-10 animate-blob z-[-3] pointer-events-none"></div>
@@ -714,6 +720,14 @@
             }
             animate();
         })();
+
+        // Proteksi Anti Klik Kanan & Shortcut DevTools
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F12') e.preventDefault();
+            if (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) e.preventDefault();
+            if (e.ctrlKey && ['U', 'S', 'u', 's'].includes(e.key)) e.preventDefault();
+        });
     </script>
 </body>
 </html>
